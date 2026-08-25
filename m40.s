@@ -19,12 +19,12 @@ start:
 
 	mov	$KISA0,r0   // Do kernel space mapping
 	mov	$KISD0,r1
-	mov	$200,r4
+	mov	$200,r4 // 2**7 * 64 = 2**13 = 8KB
 	clr	r2
 	mov	$6,r3
 1:
-	mov	r2,(r0)+
-	mov	$77406,(r1)+		/ 4k rw
+	mov	r2,(r0)+    // Set kernel address registers
+	mov	$77406,(r1)+		/ 4k rw // Set kernel descriptor registers
 	add	r4,r2
 	sob	r3,1b
 
@@ -843,11 +843,11 @@ _u	= 140000
 usize	= 16.
 
 PS	= 177776
-SSR0	= 177572
+SSR0	= 177572    // System status register
 SSR2	= 177576
-KISA0	= 172340
+KISA0	= 172340    // Kernel mode address registers
 KISA6	= 172354
-KISD0	= 172300
+KISD0	= 172300    // Kernel mode descriptor registers
 MTC	= 172522
 UISA0	= 177640
 UISA1	= 177642
