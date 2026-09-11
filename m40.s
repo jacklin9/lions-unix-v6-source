@@ -19,7 +19,7 @@ start:
 
 	mov	$KISA0,r0   // Do kernel space mapping
 	mov	$KISD0,r1
-	mov	$200,r4
+	mov	$200,r4 // 200 = 2**7
 	clr	r2
 	mov	$6,r3
 1:
